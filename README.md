@@ -518,11 +518,11 @@ cd desktop && docker run --rm -e CARGO_HOME=/cargo -v "$PWD":/src \
   -v "$PWD/.cargo-cache":/cargo -w /src/src-tauri mecloud-rust:trixie cargo test
 
 # Server (no toolchain needed beyond Docker)
-docker run --rm -v "$PWD/server":/src -w /src rust:1.99-alpine \
-  sh -c 'apk add -q musl-dev && cargo test --locked'   # 126 tests
+docker run --rm -v "$PWD/server":/src -w /src rust:1.101-alpine \
+  sh -c 'apk add -q musl-dev && cargo test --locked'
 
 # Frontend
-cd frontend && npm ci && npm test             # 376 unit tests
+cd frontend && npm ci && npm test
 cd frontend && npm run check                  # svelte-check
 ```
 
@@ -552,13 +552,13 @@ lockfile.
 **Server.** Dependencies live in `server/Cargo.toml`, the tree in
 `server/Cargo.lock`. The image and CI build with `--locked`, so commit the
 lockfile with any dependency change (`cargo update -p <crate>` for one crate).
-The toolchain tag (`rust:1.99-alpine`) appears in the root `Dockerfile` and
+The toolchain tag (`rust:1.101-alpine`) appears in the root `Dockerfile` and
 `.gitlab-ci.yml`.
 
 **Desktop.** Major and minor versions live in `desktop/src-tauri/Cargo.toml`.
 CI sets the patch number to the count of commits that have touched `desktop/`,
 so the client's version rises by itself (see "Versions" in
-`desktop/README.md`). The Rust toolchain tag (`rust:1.99-trixie`) appears in the root `Dockerfile` and
+`desktop/README.md`). The Rust toolchain tag (`rust:1.101-trixie`) appears in the root `Dockerfile` and
 `desktop/Dockerfile.build`; bump the two together. Cargo builds with
 `--locked`, so commit `Cargo.lock` with any dependency change.
 
