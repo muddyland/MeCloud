@@ -111,7 +111,7 @@ RUN mkdir -p /out && \
           { echo "could not set the desktop version to $DESKTOP_VERSION" >&2; exit 1; }; \
         echo "desktop client version: $DESKTOP_VERSION"; \
       fi && \
-      find desktop/src-tauri/src -type f -exec touch {} + && \
+      find src -type f -exec touch {} + && \
       cargo build --release --locked && \
       cd /build && sh desktop/package-linux.sh /out; \
     else \
