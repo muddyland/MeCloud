@@ -519,7 +519,7 @@ cd desktop && docker run --rm -e CARGO_HOME=/cargo -v "$PWD":/src \
 
 # Server (no toolchain needed beyond Docker)
 docker run --rm -v "$PWD/server":/src -w /src rust:1.99-alpine \
-  sh -c 'apk add -q musl-dev && cargo test --locked'   # 126 tests
+  sh -c 'apk add -q musl-dev && cargo test --locked'
 
 # Frontend
 cd frontend && npm ci && npm test             # 376 unit tests
