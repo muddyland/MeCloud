@@ -46,7 +46,7 @@ RUN node scripts/gen-icons.mjs && npm run build
 #
 # The compiler is pinned to a minor version, matching desktop/Dockerfile.build,
 # so a rebuild of the same commit uses the same toolchain. Bump both together.
-FROM ${BASE_REGISTRY}rust:1.99-trixie AS desktop-builder
+FROM ${BASE_REGISTRY}rust:1.101-trixie AS desktop-builder
 
 ARG WITH_DESKTOP=1
 
@@ -122,7 +122,7 @@ RUN mkdir -p /out && \
 #
 # Alpine, so the binary links musl statically and runs on `scratch`. The
 # compiler is pinned to the same minor version as the desktop stage above.
-FROM ${BASE_REGISTRY}rust:1.99-alpine AS server-builder
+FROM ${BASE_REGISTRY}rust:1.101-alpine AS server-builder
 
 RUN apk add --no-cache musl-dev
 

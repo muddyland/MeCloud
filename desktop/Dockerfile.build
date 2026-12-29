@@ -3,7 +3,7 @@
 # Pinned to trixie to match the Debian the app is built for: Tauri links
 # against the system WebKitGTK, so a binary built on a newer glibc/webkit than
 # the target simply refuses to start.
-FROM rust:1.99-trixie
+FROM rust:1.101-trixie
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libwebkit2gtk-4.1-dev \

@@ -33,7 +33,7 @@ stages:
 variables:
   # Plain images by default; override per project to use a mirror. The Rust
   # image matches the Dockerfile's server stage.
-  RUST_IMAGE: "rust:1.99-alpine"
+  RUST_IMAGE: "rust:1.101-alpine"
   # Matches the Dockerfile's build stage; @sveltejs/vite-plugin-svelte 7 and
   # vitest 4 both require Node >= 20.19, and the image here should not drift
   # from the one that produces the release artifact.
