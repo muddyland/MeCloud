@@ -111,6 +111,7 @@ RUN mkdir -p /out && \
           { echo "could not set the desktop version to $DESKTOP_VERSION" >&2; exit 1; }; \
         echo "desktop client version: $DESKTOP_VERSION"; \
       fi && \
+      find desktop/src-tauri/src -type f -exec touch {} + && \
       cargo build --release --locked && \
       cd /build && sh desktop/package-linux.sh /out; \
     else \
@@ -145,7 +146,12 @@ RUN mkdir src && echo 'fn main() {}' > src/main.rs && touch src/lib.rs && \
            target/release/deps/libmecloud_server* target/release/.fingerprint/mecloud-server-*
 
 COPY server/src/ ./src/
-RUN cargo build --release --locked && \
+# Touch the sources: COPY keeps the checkout's mtimes, which predate the
+# dependency build above, so cargo would otherwise consider the stub
+# binary from that layer fresh and ship `fn main() {}`. (The desktop
+# stage below only rebuilt by accident, via the version `sed -i`.)
+RUN find src -type f -exec touch {} + && \
+    cargo build --release --locked && \
     install -D -m 0755 target/release/mecloud-server /out/mecloud-server
 
 
